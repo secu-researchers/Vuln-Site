@@ -1,0 +1,44 @@
+# PHP Runtime
+/.runtime/
+/vendor/
+composer.phar
+
+# Database & Sessions
+/storage/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+sess_*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+auth.json
+
+# Logs & Cache
+*.log
+/logs/
+/cache/
+/tmp/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Backup
+*.bak
+*.backup
+*.old
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
