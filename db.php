@@ -8,6 +8,13 @@ $db = new PDO('sqlite:'.__DIR__.'/storage/'.(getenv('BOARD_TEST') ? 'test' : 'bo
 ]);
 $db->exec("PRAGMA busy_timeout=5000;
 PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS dashboard_config(
+	id INTEGER PRIMARY KEY CHECK(id=1), hash TEXT NOT NULL, version TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS dashboard_failures(client TEXT, stamp INTEGER);
+CREATE TABLE IF NOT EXISTS visits(
+	id INTEGER PRIMARY KEY, stamp INTEGER NOT NULL, member INTEGER, guest TEXT,
+	screen TEXT NOT NULL, article INTEGER);
+CREATE INDEX IF NOT EXISTS visit_time ON visits(stamp);
 CREATE TABLE IF NOT EXISTS users(
 	id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE COLLATE NOCASE, hash TEXT,
 	admin INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0);

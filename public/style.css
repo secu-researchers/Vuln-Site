@@ -90,3 +90,25 @@ summary { padding:8px 0; color:var(--label) }
 	article { grid-template-columns:auto 1fr }
 	article small,article div { grid-column:1/-1 }
 }
+.dashboard label { max-width:26rem; margin-bottom:16px }
+.filters,.filters form { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.filters { justify-content:space-between }
+.metrics,.reports,.hourly { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.metrics { grid-template-columns:repeat(4,1fr); border-block:var(--line); padding:16px 0 }
+.metrics strong { display:block; font-size:32px }
+.reports { gap:0 32px }
+.reports h2 { margin-top:0 }
+.hourly { grid-auto-flow:column; grid-template-rows:repeat(12,auto); gap:4px 16px }
+.bar { display:grid; align-items:center; grid-template-columns:minmax(4rem,1fr) 2fr auto; gap:8px; font-size:14px; margin:4px 0 }
+.hourly .bar { grid-template-columns:auto 1fr auto }
+.bar progress { width:100%; height:16px; accent-color:var(--label) }
+.bar b { min-width:2ch; text-align:right }
+.scroll { max-height:26rem; overflow:auto }
+.dashboard table { border-collapse:collapse; width:100%; font-size:14px }
+.dashboard th,.dashboard td { padding:12px 8px; text-align:left; border-bottom:var(--line) }
+.dashboard th { position:sticky; top:0; background:var(--bg) }
+.dashboard td:first-child,.dashboard th { white-space:nowrap }
+@media(max-width:42rem) {
+	.metrics { grid-template-columns:repeat(2,1fr) }
+	.reports { grid-template-columns:1fr }
+}

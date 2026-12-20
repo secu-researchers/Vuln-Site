@@ -1,6 +1,7 @@
 <?php
 require dirname(__DIR__).'/db.php';
 require dirname(__DIR__).'/actions.php';
+require dirname(__DIR__).'/analytics.php';
 header("Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
 header('Content-Type: text/html; charset=UTF-8');
 session_start(['use_strict_mode'=>1,'cookie_httponly'=>1,'cookie_samesite'=>'Lax','cookie_secure'=>!empty($_SERVER['HTTPS'])]);
@@ -45,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
 
 $page = $_GET['page'] ?? 'list';
 $id = (int)($_GET['id'] ?? 0);
-if (!in_array($page,['list','admin','write','post','login','join'],true))
+if (!in_array($page,['list','admin','write','post','login','join','dashboard'],true))
 	fail('페이지를 찾을 수 없습니다.',404);
 if ($page === 'admin' && !$admin)
 	fail('관리자만 접근할 수 있습니다.',403);
@@ -66,6 +67,10 @@ if ($page === 'post' || ($page === 'write' && $id))
 		$_SESSION['seen'][$id] = true;
 	}
 }
+if ($page === 'dashboard')
+	$unlocked = dashboard_access();
+elseif ($_SERVER['REQUEST_METHOD'] === 'GET')
+	record_visit($page,$uid,$id,$boards);
 ?>
 <!doctype html>
 <html lang="ko">
@@ -76,6 +81,7 @@ if ($page === 'post' || ($page === 'write' && $id))
 <header><nav>
 <a href="/"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 12A11 11 0 0 1 12 1h6a11 11 0 0 1 0 22h-6L3 29l1-9a11 11 0 0 1-3-8Z"/><path stroke="white" stroke-width="2" fill="none" d="M8 16v-5a3.5 3.5 0 0 1 7 0v5-5a3.5 3.5 0 0 1 7 0v5"/></svg>모임터</strong></a>
 <a href="/">게시판</a>
+<a href="/?page=dashboard">접속 통계</a>
 <?php if ($uid): ?>
 <a href="/?mine=posts">내 글</a>
 <a href="/?mine=saved">북마크</a>
@@ -87,7 +93,8 @@ if ($page === 'post' || ($page === 'write' && $id))
 <?php endif ?>
 </nav></header>
 <main class="<?=e($page)?>">
-<?php if ($page === 'login' || $page === 'join'):
+<?php if ($page === 'dashboard'): require dirname(__DIR__).'/dashboard.php';
+elseif ($page === 'login' || $page === 'join'):
 	$label = $page === 'login' ? '로그인' : '회원가입'; ?>
 <h1><?=$label?></h1>
 <?php form_start($page); ?>

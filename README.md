@@ -4,6 +4,8 @@
 
 ## Windows에서 실행
 
+대시보드는 프로젝트의 `dashboard-local.cmd`를 더블 클릭하면 된다. http://127.0.0.1:8765/?page=dashboard 에서 인증 화면이 응답하면 기본 브라우저가 열린다. 창을 유지하고 종료할 때는 Ctrl+C를 누른다. 기본 포트가 사용 중이면 PowerShell에서 `.\dashboard-local.cmd 8766`로 실행한다.
+
 이 작업 공간에 설치한 .runtime 폴더를 사용한다. 프로젝트 루트에서 PowerShell을 열고 실행한다.
 
 ```powershell

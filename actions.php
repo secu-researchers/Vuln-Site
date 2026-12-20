@@ -19,6 +19,8 @@ function handle_action()
 	if (!hash_equals($token, $_POST['token'] ?? ''))
 		fail('페이지를 새로 열고 다시 시도하세요.', 403);
 	$action = $_POST['action'] ?? '';
+	if ($action === 'unlock' || $action === 'lock')
+		change_dashboard_access($action);
 	if (in_array($action, ['login','join'], true))
 	{
 		$name = trim($_POST['name'] ?? '');
