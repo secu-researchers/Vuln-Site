@@ -54,7 +54,7 @@ function change_dashboard_access($action)
 	{
 		http_response_code(403);
 		header('Cache-Control: no-store');
-		exit('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>인증 실패</title><main class="error"><p>비밀번호가 맞지 않습니다.</p><a href="/?page=dashboard">다시 입력</a></main></html>');
+		exit('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="' . STYLE_URL . '"><title>인증 실패</title><main class="error"><p>비밀번호가 맞지 않습니다.</p><a href="/?page=dashboard">다시 입력</a></main></html>');
 	}
 	query('DELETE FROM dashboard_failures WHERE client=? AND rowid<=?',$client,$attempt);
 	session_regenerate_id(true);

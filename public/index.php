@@ -1,4 +1,5 @@
 <?php
+define('STYLE_URL', is_file(($_SERVER['DOCUMENT_ROOT'] ?? '').'/public/style.css') ? '/public/style.css' : '/style.css');
 require dirname(__DIR__).'/db.php';
 require dirname(__DIR__).'/actions.php';
 require dirname(__DIR__).'/analytics.php';
@@ -15,7 +16,7 @@ function e($text)
 function fail($message, $status=422)
 {
 	http_response_code($status);
-	exit('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>요청 확인</title><main class="error"><p>'.e($message).'</p><a href="/">게시판으로</a></main></html>');
+	exit('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="' . STYLE_URL . '"><title>요청 확인</title><main class="error"><p>'.e($message).'</p><a href="/">게시판으로</a></main></html>');
 }
 
 function form_start($action, $id=0, $cid=0)
@@ -76,7 +77,7 @@ elseif ($_SERVER['REQUEST_METHOD'] === 'GET')
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/style.css"><title><?=e($post['title'] ?? '커뮤니티')?> · 모임터</title>
+<link rel="stylesheet" href="<?=STYLE_URL?>"><title><?=e($post['title'] ?? '커뮤니티')?> · 모임터</title>
 <body>
 <header><nav>
 <a href="/"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 12A11 11 0 0 1 12 1h6a11 11 0 0 1 0 22h-6L3 29l1-9a11 11 0 0 1-3-8Z"/><path stroke="white" stroke-width="2" fill="none" d="M8 16v-5a3.5 3.5 0 0 1 7 0v5-5a3.5 3.5 0 0 1 7 0v5"/></svg>모임터</strong></a>
